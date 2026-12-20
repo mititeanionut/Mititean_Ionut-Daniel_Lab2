@@ -12,8 +12,8 @@ using Mititean_Ionut_Daniel_Lab2.Data;
 namespace Mititean_Ionut_Daniel_Lab2.Migrations
 {
     [DbContext(typeof(Mititean_Ionut_Daniel_Lab2Context))]
-    [Migration("20251114212503_AddAuthors")]
-    partial class AddAuthors
+    [Migration("20261220100155_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -79,6 +79,46 @@ namespace Mititean_Ionut_Daniel_Lab2.Migrations
                     b.ToTable("Book");
                 });
 
+            modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.BookCategory", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<int>("BookID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.HasKey("ID");
+
+                    b.HasIndex("BookID");
+
+                    b.HasIndex("CategoryID");
+
+                    b.ToTable("BookCategory");
+                });
+
+            modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Category", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("CategoryName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("Category");
+                });
+
             modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Publisher", b =>
                 {
                     b.Property<int>("ID")
@@ -111,9 +151,38 @@ namespace Mititean_Ionut_Daniel_Lab2.Migrations
                     b.Navigation("Publisher");
                 });
 
+            modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.BookCategory", b =>
+                {
+                    b.HasOne("Mititean_Ionut_Daniel_Lab2.Models.Book", "Book")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("BookID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Mititean_Ionut_Daniel_Lab2.Models.Category", "Category")
+                        .WithMany("BookCategories")
+                        .HasForeignKey("CategoryID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+
+                    b.Navigation("Category");
+                });
+
             modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Author", b =>
                 {
                     b.Navigation("Books");
+                });
+
+            modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Book", b =>
+                {
+                    b.Navigation("BookCategories");
+                });
+
+            modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Category", b =>
+                {
+                    b.Navigation("BookCategories");
                 });
 
             modelBuilder.Entity("Mititean_Ionut_Daniel_Lab2.Models.Publisher", b =>

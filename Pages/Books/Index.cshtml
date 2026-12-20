@@ -60,13 +60,14 @@
                     @Html.DisplayFor(modelItem => item.Publisher.PublisherName)
                 </td>
                 <td>
- @{
- foreach (var category in item.BookCategories)
- { 
- @category.Category.ID @: @category.Category.CategoryName <br/>
- } 
- } 
- </td>
+                    @{
+                        foreach (var category in item.BookCategories)
+                        {
+                            @category.Category.ID
+                            @: @category.Category.CategoryName <br />
+                        }
+                    }
+                </td>
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |

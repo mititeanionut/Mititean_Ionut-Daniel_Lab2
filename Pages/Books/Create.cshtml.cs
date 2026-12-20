@@ -21,9 +21,18 @@ namespace Mititean_Ionut_Daniel_Lab2.Pages.Books
 
         public IActionResult OnGet()
         {
-            // Key changed to "Author" to match the Razor view (asp-items="ViewBag.Author")
-            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "LastName");
-            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
+            /* var authorList = _context.Author.Select(x => new
+             { 
+             x.ID,
+             FullName = x.LastName + " " + x.FirstName
+             }); 
+            
+            // daca am adaugat o proprietate FullName in clasa Author 
+            ViewData["AuthorID"] = new SelectList(authorList, "ID", "FullName");
+            */
+            ViewData["PublisherID"] = new SelectList(_context.Publisher, "ID",
+           "PublisherName");
+
             var book = new Book();
             book.BookCategories = new List<BookCategory>();
             PopulateAssignedCategoryData(_context, book);
