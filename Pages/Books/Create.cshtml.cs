@@ -35,7 +35,6 @@ namespace Mititean_Ionut_Daniel_Lab2.Pages.Books
         [BindProperty]
         public Book Book { get; set; } = default!;
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync(string[] selectedCategories)
         {
             var newBook = new Book();
